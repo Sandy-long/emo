@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>情绪性进食与激素调节</title>
+  <style>
+    :root {
+      --primary: #E74C3C;
+      --secondary: #F39C12;
+      --accent: #9B59B6;
+      --light: #FDEDEC;
+      --dark: #C0392B;
+      --text: #333;
+      --bg: #FFFCF8;
+    }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 1rem;
+      margin: 2.5rem 0 1.5rem;
+    }
+    h3 {
+      color: var(--secondary);
+      margin: 2rem 0 1rem;
+    }
+    .hormone-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-top: 4px solid;
+    }
+    .cortisol { border-color: #E74C3C; }
+    .insulin { border-color: #F39C12; }
+    .leptin { border-color: #9B59B6; }
+    .ghrelin { border-color: #27AE60; }
+    .serotonin { border-color: #8E44AD; }
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .activity-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    .activity-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    .eating-principles {
+      background: linear-gradient(to right, #FFEBEE, #FDEDEC);
+      padding: 2rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    .principle {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .principle-icon {
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: var(--light);
+      color: var(--dark);
+    }
+    tr:hover {
+      background: #F5F5F5;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--light);
+      color: var(--dark);
+      padding: 0.3em 0.8em;
+      border-radius: 1em;
+      font-size: 0.9em;
+      margin-right: 0.5em;
+      margin-bottom: 0.5em;
+    }
+    .highlight {
+      background: #FFEBEE;
+      padding: 0.2em 0.4em;
+      border-radius: 0.3em;
+    }
+    .mood-indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+    .mood-high { background: #27AE60; }
+    .mood-low { background: #E74C3C; }
+    .mood-neutral { background: #F39C12; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>情绪性进食与激素调节</h1>
+    <p>科学管理压力激素、饥饿激素和情绪调节激素，打破情绪化饮食循环</p>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>什么是情绪性进食？</h2>
+      <p>情绪性进食是指在压力、焦虑、无聊或情绪波动时，通过进食来寻求安慰而非真正生理饥饿的行为模式。这种行为主要受大脑中的奖励系统和多种激素的复杂相互作用所驱动。</p>
+      <p><strong>核心机制：</strong>压力激素（如皮质醇）升高→情绪调节激素失衡→饥饿信号紊乱→寻求高安慰性食物→暂时缓解但长期恶性循环</p>
+    </section>
+
+    <section>
+      <h2>六大关键激素功能解析</h2>
+      <div class="container">
+        <section>
+          <div class="hormone-card cortisol">
+            <h3>😰 皮质醇 (Cortisol)</h3>
+            <p><strong>"压力激素"</strong> - 压力反应的主导激素，促进能量动员但长期升高导致腹部脂肪堆积</p>
+            <p><span class="highlight">波动规律：</span> 清晨高峰，压力时飙升，睡眠不足时持续高位</p>
+          </div>
+          
+          <div class="hormone-card insulin">
+            <h3>⚡ 胰岛素 (Insulin)</h3>
+            <p><strong>"血糖调节者"</strong> - 控制血糖水平，高糖饮食导致波动异常，影响饥饿感</p>
+            <p><span class="highlight">波动规律：</span> 餐后上升，调节血糖进入细胞，长期高胰岛素降低敏感性</p>
+          </div>
+          
+          <div class="hormone-card leptin">
+            <h3>🛑 瘦素 (Leptin)</h3>
+            <p><strong>"饱腹信号"</strong> - 由脂肪细胞分泌，告知大脑"已经吃饱"</p>
+            <p><span class="highlight">波动规律：</span> 脂肪储存增加时上升，长期高脂饮食可能导致瘦素抵抗</p>
+          </div>
+          
+          <div class="hormone-card ghrelin">
+            <h3>🍽️ 胃饥饿素 (Ghrelin)</h3>
+            <p><strong>"饥饿信号"</strong> - 胃部产生的"我要吃东西"信号，刺激食欲</p>
+            <p><span class="highlight">波动规律：</span> 空腹时上升，进食后下降，睡眠不足时异常升高</p>
+          </div>
+          
+          <div class="hormone-card serotonin">
+            <h3>😊 血清素 (Serotonin)</h3>
+            <p><strong>"情绪稳定剂"</strong> - 调节情绪、满足感和食欲控制</p>
+            <p><span class="highlight">波动规律：</span> 日间活动产生，阳光促进合成，低水平时渴望安慰食物</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>情绪性进食应对策略</h2>
+          
+          <div class="activity-grid">
+            <div class="activity-card">
+              <div class="activity-icon">😤</div>
+              <h3>压力管理技巧</h3>
+              <p><strong>调节激素：</strong> 
+                <span class="tag">皮质醇</span>
+                <span class="tag">血清素</span>
+              </p>
+              <p><strong>科学机制：</strong></p>
+              <ul>
+                <li>深呼吸降低交感神经兴奋</li>
+                <li>正念练习减少压力反应</li>
+                <li>运动促进压力激素代谢</li>
+              </ul>
+              <p><strong>实践方案：</strong> 4-7-8呼吸法，每日10分钟正念冥想</p>
+            </div>
+            
+            <div class="activity-card">
+              <div class="activity-icon">⏰</div>
+              <h3>规律作息与睡眠</h3>
+              <p><strong>调节激素：</strong> 
+                <span class="tag">皮质醇</span>
+                <span class="tag">瘦素</span>
+                <span class="tag">胃饥饿素</span>
+              </p>
+              <p><strong>生物节律：</strong></p>
+              <ul>
+                <li>充足睡眠稳定皮质醇节律</li>
+                <li>深度睡眠促进瘦素分泌</li>
+                <li>规律作息抑制胃饥饿素异常</li>
+              </ul>
+              <p><strong>优化建议：</strong> 7-9小时优质睡眠，固定作息时间</p>
+            </div>
+            
+            <div class="activity-card">
+              <div class="activity-icon">🥗</div>
+              <h3>均衡营养摄入</h3>
+              <p><strong>调节激素：</strong> 
+                <span class="tag">胰岛素</span>
+                <span class="tag">瘦素</span>
+                <span class="tag">血清素</span>
+              </p>
+              <p><strong>营养机制：</strong></p>
+              <ul>
+                <li>稳定血糖避免胰岛素过山车</li>
+                <li>健康脂肪支持激素合成</li>
+                <li>色氨酸食物促进血清素</li>
+              </ul>
+              <p><strong>饮食方案：</strong> 高蛋白+复合碳水+健康脂肪组合</p>
+            </div>
+            
+            <div class="activity-card">
+              <div class="activity-icon">🧘</div>
+              <h3>情绪觉察与替代</h3>
+              <p><strong>调节激素：</strong> 
+                <span class="tag">血清素</span>
+                <span class="tag">多巴胺</span>
+              </p>
+              <p><strong>心理机制：</strong></p>
+              <ul>
+                <li>识别情绪触发点</li>
+                <li>建立非食物奖励机制</li>
+                <li>运动和创造性活动提升情绪</li>
+              </ul>
+              <p><strong>练习方案：</strong> 情绪日记+健康替代活动清单</p>
+            </div>
+            
+            <div class="activity-card">
+              <div class="activity-icon">🌞</div>
+              <h3>日间阳光与运动</h3>
+              <p><strong>调节激素：</strong> 
+                <span class="tag">血清素</span>
+                <span class="tag">皮质醇</span>
+              </p>
+              <p><strong>昼夜节律：</strong></p>
+              <ul>
+                <li>阳光促进血清素合成</li>
+                <li>运动降低压力激素水平</li>
+                <li>自然光调节生物钟节律</li>
+              </ul>
+              <p><strong>优化建议：</strong> 晨间30分钟自然光+规律运动习惯</p>
+            </div>
+            
+            <div class="activity-card">
+              <div class="activity-icon">🍽️</div>
+              <h3>正念饮食实践</h3>
+              <p><strong>调节激素：</strong> 
+                <span class="tag">胃饥饿素</span>
+                <span class="tag">瘦素</span>
+                <span class="tag">胰岛素</span>
+              </p>
+              <p><strong>神经机制：</strong></p>
+              <ul>
+                <li>慢食促进饱腹感信号</li>
+                <li>专注进食改善消化吸收</li>
+                <li>减少过度进食冲动</li>
+              </ul>
+              <p><strong>练习方案：</strong> 专注咀嚼，每口20-30次，细嚼慢咽</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>激素平衡营养原则</h2>
+          <div class="eating-principles">
+            <div class="principle">
+              <div class="principle-icon mood-indicator mood-low">😔</div>
+              <div>
+                <h3>稳定血糖食物组合</h3>
+                <p>避免血糖剧烈波动引发的饥饿感和情绪波动：</p>
+                <ul>
+                  <li>全谷物+优质蛋白（燕麦+鸡蛋）</li>
+                  <li>豆类+健康脂肪（鹰嘴豆+橄榄油）</li>
+                  <li>根茎类+纤维（红薯+西兰花）</li>
+                  <li>复合碳水均衡搭配</li>
+                </ul>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-icon mood-indicator mood-neutral">🧠</div>
+              <div>
+                <h3>血清素前体营养素</h3>
+                <p>支持情绪稳定和饱腹感调节的氨基酸：</p>
+                <ul>
+                  <li>火鸡、鸡肉、鱼类（色氨酸）</li>
+                  <li>鸡蛋、乳制品（酪氨酸）</li>
+                  <li>坚果种子（镁和B族维生素）</li>
+                  <li>香蕉、菠萝（维生素B6）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-icon mood-indicator mood-high">😌</div>
+              <div>
+                <h3>抗炎营养支持</h3>
+                <p>减轻压力炎症反应，稳定激素环境：</p>
+                <ul>
+                  <li>深海鱼类（Omega-3脂肪酸）</li>
+                  <li>姜黄、肉桂（天然抗炎）</li>
+                  <li>深绿色蔬菜（抗氧化剂）</li>
+                  <li>浆果类（多酚类物质）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-icon mood-indicator mood-neutral">🥑</div>
+              <div>
+                <h3>健康脂肪平衡</h3>
+                <p>支持激素合成和大脑功能的必需脂肪：</p>
+                <ul>
+                  <li>牛油果、橄榄油（单不饱和脂肪）</li>
+                  <li>坚果种子（Omega-3和维生素E）</li>
+                  <li>亚麻籽、奇亚籽（植物性Omega-3）</li>
+                  <li>鱼类（DHA和EPA）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-icon mood-indicator mood-low">⚠️</div>
+              <div>
+                <h3>避免血糖过山车食物</h3>
+                <p>导致胰岛素剧烈波动和情绪性进食触发：</p>
+                <ul>
+                  <li>精制糖和甜食（糖果、蛋糕）</li>
+                  <li>精白面粉制品（白面包、饼干）</li>
+                  <li>含糖饮料（碳酸饮料、果汁）</li>
+                  <li>高度加工的方便食品</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+         
+
+          <section>
+            <h2>科学参考与实践建议</h2>
+            <div class="activity-grid">
+              <div class="activity-card">
+                <h3>📚 关键研究支持</h3>
+                <ul>
+                  <li>Psychoneuroendocrinology：《皮质醇与情绪性进食的神经机制》</li>
+                  <li>Nature Reviews Endocrinology：《胰岛素抵抗与饮食行为的关联》</li>
+                  <li>Cell Metabolism：《瘦素和胃饥饿素的动态平衡调节》</li>
+                  <li>Journal of Neuroscience：《血清素系统在食物奖励中的作用》</li>
+                </ul>
+              </div>
+              
+              <div class="activity-card">
+                <h3>✅ 实用行动步骤</h3>
+                <ol>
+                  <li><strong>记录：</strong> 情绪-饮食日记，识别触发模式</li>
+                  <li><strong>调节：</strong> 建立规律的作息和饮食时间表</li>
+                  <li><strong>替代：</strong> 发展非食物的情绪调节策略</li>
+                  <li><strong>营养：</strong> 选择稳定血糖的均衡饮食</li>
+                  <li><strong>支持：</strong> 必要时寻求专业营养或心理支持</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </div>
+
+ 
+</body>
+</html>
